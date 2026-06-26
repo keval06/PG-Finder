@@ -30,22 +30,26 @@ const buildPGQuery = (query) => {
 
   if (query.gender) {
     const genders = parseParam(query.gender);
-    if (genders.length > 0) filter.gender = { $in: genders };
+    if (genders.length > 0) 
+      filter.gender = { $in: genders };
   }
 
   if (query.food) {
     const foods = parseParam(query.food);
-    if (foods.length > 0) filter.food = { $in: foods };
+    if (foods.length > 0) 
+      filter.food = { $in: foods };
   }
 
   if (query.amenities) {
     const amenitiesList = parseParam(query.amenities);
-    if (amenitiesList.length > 0) filter.amenities = { $all: amenitiesList };
+    if (amenitiesList.length > 0) 
+      filter.amenities = { $all: amenitiesList };
   }
 
   if (query.minprice || query.maxprice) {
     filter.price = {};
-    if (query.minprice) filter.price.$gte = Number(query.minprice);
+    if (query.minprice) 
+      filter.price.$gte = Number(query.minprice);
 
     if (query.maxprice && query.maxprice !== "Infinity") {
       filter.price.$lte = Number(query.maxprice);
@@ -70,12 +74,13 @@ const paginateAndSendPGs = async (filter, req, res) => {
   const pipeline = [
     // Stage 1
     { $match: filter },
+
     // Stage 2
     {
       $lookup: {
         from: "reviews",
-        localField: "_id",
-        foreignField: "pg",
+        localField: "_id", //pg
+        foreignField: "pg", //review collection
         as: "_reviews",
       },
     },
