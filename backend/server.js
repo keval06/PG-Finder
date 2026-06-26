@@ -26,6 +26,7 @@ app.use(
         "http://127.0.0.1:3000",
         "http://localhost:3001",
         "http://127.0.0.1:3001",
+        "https://quickpg-frontend.vercel.app",
       ].filter(Boolean);
       // Allow any LAN IP (192.168.x.x) for development/mobile testing
       if (allowed.includes(origin) || /^http:\/\/192\.168\.\d+\.\d+:\d+$/.test(origin)) {
