@@ -71,6 +71,14 @@ app.use("/api/auth", require("./routes/authRoutes.js"));
 app.use("/api/roomtype", require("./routes/roomType.js"));
 app.use("/api/payment", require("./routes/paymentRoutes.js"));
 require("./cron/bookingCleanup.js");
+app.get("/api/health", (req, res) => {
+  res.status(200).json({
+    success: true,
+    status: "healthy",
+    uptime: process.uptime(),
+    timestamp: new Date().toISOString(),
+  });
+});
 
 // ── Global error handler ─────────────────────────────────────────────────────
 app.use((err, req, res, next) => {
