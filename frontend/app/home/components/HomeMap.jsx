@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
-import { MapContainer, TileLayer, Marker, useMap } from "react-leaflet";
+import { MapContainer, Marker, useMap } from "react-leaflet";
 import { Maximize, X } from "lucide-react";
 import InfoCard from "@/app/components/InfoCard";
 import L from "leaflet";
+import BaseMapLayer, { MAP_MAX_ZOOM } from "@/components/BaseMapLayer";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import "leaflet/dist/leaflet.css";
 
@@ -162,14 +163,12 @@ export default function HomeMap({
         <MapContainer
           center={center}
           zoom={zoom}
+          maxZoom={MAP_MAX_ZOOM}
           style={{ width: "100%", height: "100%" }}
           zoomControl={false}
           scrollWheelZoom={true}
         >
-          <TileLayer
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-          />
+          <BaseMapLayer />
 
           <MapEffect
             userLocation={userLocation}
