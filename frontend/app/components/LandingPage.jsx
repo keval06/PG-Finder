@@ -26,8 +26,9 @@ export default function LandingPage() {
   useEffect(() => {
     pgApi
       .getLanding()
-      .then((data) => setLanding(data || []))
-      .catch(() => setLanding([]))
+      .then((data) => data?.totals && setLanding(data))
+      // Keep the empty defaults so the page still renders without the API.
+      .catch((err) => console.error("Landing data failed to load:", err))
       .finally(() => setLoading(false));
   }, []);
 
