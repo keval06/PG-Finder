@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapContainer, TileLayer, Marker } from "react-leaflet";
+import { MapContainer, Marker } from "react-leaflet";
 import L from "leaflet";
+import BaseMapLayer, { MAP_MAX_ZOOM } from "@/components/BaseMapLayer";
 import { Loader2, Navigation } from "lucide-react";
 import "leaflet/dist/leaflet.css";
 
@@ -124,15 +125,13 @@ export default function PGLocationMap({ coordinate, address, city }) {
           <MapContainer
             center={pos}
             zoom={15}
+            maxZoom={MAP_MAX_ZOOM}
             style={{ width: "100%", height: "100%" }}
             zoomControl={true}
             scrollWheelZoom={true}
             dragging={true}
           >
-            <TileLayer
-              attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-              url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-            />
+            <BaseMapLayer />
             <Marker position={pos} icon={pgPinIcon} />
           </MapContainer>
         )}

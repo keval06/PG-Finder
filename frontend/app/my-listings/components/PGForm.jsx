@@ -7,12 +7,12 @@ import Button from "@/atoms/Button";
 import CustomSelect from "@/components/CustomSelect";
 import {
   MapContainer,
-  TileLayer,
   Marker,
   useMapEvents,
   useMap,
 } from "react-leaflet";
 import L from "leaflet";
+import BaseMapLayer, { MAP_MAX_ZOOM } from "@/components/BaseMapLayer";
 import "leaflet/dist/leaflet.css";
 
 // Fix broken Leaflet default icons in Next.js/Webpack
@@ -73,13 +73,11 @@ const MemoizedMap = memo(({ coordinate, mounted, onMapClick }) => {
           : [23.0225, 72.5714]
       }
       zoom={11}
+      maxZoom={MAP_MAX_ZOOM}
       style={{ width: "100%", height: "100%" }}
       zoomControl={false}
     >
-      <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-      />
+      <BaseMapLayer />
       <ClickHandler onClick={onMapClick} />
       <PanToCoordinate coordinate={coordinate} />
 
